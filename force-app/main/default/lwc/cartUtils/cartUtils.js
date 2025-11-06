@@ -1,4 +1,7 @@
 export function computeTotal(items) {
-    // BUG: ignores quantity. Intentional for demo branch.
-    return (items || []).reduce((sum, item) => sum + (item.price || 0), 0);
+    return (items || []).reduce((sum, item) => {
+        const unitPrice = Number(item?.price) || 0;
+        const quantity = Number(item?.quantity ?? 1) || 1;
+        return sum + unitPrice * quantity;
+    }, 0);
 }
